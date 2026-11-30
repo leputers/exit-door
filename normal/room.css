@@ -1,0 +1,16 @@
+/* NORMAL(맨덜린 저택) 전용 — 추리 보고서 선택지, 감사 편지 */
+.report-step { font-family: var(--serif); font-weight: 700; color: var(--accent); font-size: 1rem; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 50vh; overflow-y: auto; }
+.choice {
+    display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; cursor: pointer;
+    background: rgba(0,0,0,0.3); color: var(--text); border: 1px solid var(--gold-soft); border-radius: 10px;
+    padding: 10px 12px; font-family: var(--sans); font-size: .88rem;
+}
+.choice:hover { border-color: var(--gold); background: rgba(212,175,55,0.1); }
+.choice small { color: var(--muted); font-size: .72rem; }
+.letter {
+    background: #f6ecd6; color: #3a2614; border-radius: 6px; padding: 16px 18px; text-align: left;
+    font-family: var(--serif); font-size: .88rem; line-height: 1.7; font-weight: 700;
+    box-shadow: inset 0 0 0 1px rgba(120,80,30,.3), 0 6px 18px rgba(0,0,0,.4); transform: rotate(-1deg);
+}
+.letter .sign { display: block; text-align: right; color: #7a4a1a; }

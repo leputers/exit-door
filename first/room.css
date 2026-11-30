@@ -1,0 +1,6 @@
+/* 첫 번째 방(봉인된 서재) 전용 스타일
+   공통 스타일은 ../common/css/base.css — 이 방만 다르게 하고 싶은 것만 여기에 */
+:root {
+    --gold: #d4af37;
+    --accent: #ffcf5a;
+}

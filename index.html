@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>봉인된 서재</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/css/base.css">
+</head>
+<body class="title-page">
+<div id="fader" class="clear"></div>
+
+<div class="title-stage" id="stage">
+    <div class="modal-card story-card">
+        <canvas id="hero-canvas" class="hero" width="300" height="340"></canvas>
+        <div class="sub">견습 탐정 보리의 첫 사건</div>
+        <h1>봉인된 서재</h1>
+        <p>폐허가 된 저택을 조사하던 보리는<br>서재에 들어서자마자 문이 잠겨 버렸다.<br>방 안의 장치 10개를 풀고 탈출하자!</p>
+        <div class="keys"><b>이동</b> 방향키 · WASD &nbsp; <b>조사</b> E · Enter</div>
+        <div class="title-actions">
+            <button id="continue-btn" class="submit-btn big-btn" hidden>이어하기</button>
+            <div id="continue-info" class="continue-info" hidden></div>
+            <button id="start-btn" class="submit-btn big-btn">랜턴 켜고 시작하기</button>
+        </div>
+    </div>
+</div>
+
+<script src="common/js/character.js"></script>
+<script>
+    drawHero(document.getElementById('hero-canvas'), 'normal');
+
+    // 배경 먼지
+    const stage = document.getElementById('stage');
+    for (let i = 0; i < 24; i++) {
+        const d = document.createElement('span');
+        d.className = 'dust';
+        d.style.left = Math.random() * 100 + '%';
+        d.style.top = 60 + Math.random() * 45 + '%';
+        d.style.animationDuration = 8 + Math.random() * 10 + 's';
+        d.style.animationDelay = -Math.random() * 15 + 's';
+        stage.appendChild(d);
+    }
+
+    // 저장된 진행 (localStorage)
+    const STORE = 'boriEscape.v2';
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE)); } catch (e) { saved = null; }
+    const fade = url => {
+        document.getElementById('fader').classList.remove('clear');
+        setTimeout(() => { location.href = url; }, 900);
+    };
+    const fmt = ms => {
+        const e = Math.floor((ms || 0) / 1000), h = Math.floor(e / 3600);
+        const mm = String(Math.floor(e / 60) % 60).padStart(2, '0'), ss = String(e % 60).padStart(2, '0');
+        return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+    };
+    const startBtn = document.getElementById('start-btn');
+    if (saved && saved.lastRoom) {
+        const cont = document.getElementById('continue-btn');
+        const info = document.getElementById('continue-info');
+        cont.hidden = false; info.hidden = false;
+        info.textContent = saved.cleared
+            ? `🏆 HELL 클리어 · 기록 ${fmt(saved.clearMs)}`
+            : `${saved.lastTitle || '저장된 방'} · 플레이 ${fmt(saved.playMs)}`;
+        if (saved.chaos && saved.chaos.mark) info.textContent += ` · 🌈 표식 ${saved.chaos.mark}`;
+        cont.addEventListener('click', () => fade(`${saved.lastRoom}/index.html`));
+        startBtn.textContent = '처음부터 새로 시작';
+        startBtn.className = 'ghost-btn';
+    }
+    startBtn.addEventListener('click', () => {
+        // 새 게임: 기존 진행 삭제
+        try { localStorage.removeItem(STORE); } catch (e) { /* 저장 불가 환경 */ }
+        fade('first/index.html');
+    });
+
+    // 뒤로가기로 돌아왔을 때 암전 해제
+    window.addEventListener('pageshow', () => document.getElementById('fader').classList.add('clear'));
+</script>
+<script src="common/js/extras.js"></script>
+</body>
+</html>

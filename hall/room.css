@@ -1,0 +1,15 @@
+/* 두 번째 방(하얀 방) 전용 스타일 — 밝은 톤의 상단 바 */
+#game-container { background: #f1eee8; border-color: #d8ccaa; }
+#canvas-wrapper { background: #f1eee8; }
+#top-bar {
+    background: linear-gradient(180deg, #ffffff 0%, #ece8df 100%);
+    border-bottom-color: #d8ccaa;
+}
+#top-bar .title-text { color: #8a6a1a; }
+#top-bar .progress-box, #top-bar .timer-box { background: rgba(0,0,0,0.06); }
+#top-bar .progress-bar-bg { background: #d9d3c6; }
+#top-bar #progress-text { color: #8a6a1a; }
+#top-bar .timer-box { color: #b4432f; }
+#interaction-prompt { background: rgba(255,255,255,0.95); color: #6b4f12; }
+.dbtn { background: rgba(255,255,255,0.85); color: #4a3a20; border-color: #d0c29a; }
+#top-bar .hud-btn { background: rgba(0,0,0,0.06); color: #8a6a1a; border-color: #d8ccaa; }

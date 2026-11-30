@@ -1,0 +1,55 @@
+/* CHAOS 전용 스타일 — 지직거리는 글자, 균열, 블랙홀, 타임어택 */
+#top-bar { background: linear-gradient(180deg, #1a0a22 0%, #08040e 100%); border-bottom-color: rgba(255,42,106,.45); }
+#top-bar .title-text { color: #ff5a8a; text-shadow: 2px 0 rgba(0,224,255,.6), -2px 0 rgba(255,42,106,.6); }
+
+@keyframes text-jit {
+    0%, 92%, 100% { text-shadow: none; transform: none; }
+    93% { text-shadow: 2px 0 rgba(255,42,106,.8), -2px 0 rgba(0,224,255,.8); transform: translateX(1px); }
+    96% { text-shadow: -3px 0 rgba(255,42,106,.8), 3px 0 rgba(0,224,255,.8); transform: translateX(-2px) skewX(-4deg); }
+}
+.puzzle-desc { animation: text-jit 3.3s infinite; border-left-color: #ff2a6a; }
+
+/* 균열 */
+#cracks { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .25s; }
+#cracks.show { opacity: 1; }
+#cracks path { stroke: #fff; stroke-width: 2; fill: none; filter: drop-shadow(0 0 4px #ff2a6a); stroke-dasharray: 600; stroke-dashoffset: 600; }
+#cracks.show path { animation: crack-draw 1.2s ease-out forwards; }
+@keyframes crack-draw { to { stroke-dashoffset: 0; } }
+
+/* 블랙홀 */
+@keyframes bh-suck {
+    0%   { transform: none; filter: none; }
+    100% { transform: scale(.02) rotate(900deg); filter: brightness(.2) blur(6px) hue-rotate(200deg); }
+}
+#game-container.blackhole canvas { animation: bh-suck 2.3s cubic-bezier(.6,0,.9,.4) forwards; }
+#game-container.blackhole::after {
+    content: ''; position: absolute; inset: 0; z-index: 55; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, #000 0%, #000 var(--r, 0%), rgba(120,0,200,.5) calc(var(--r, 0%) + 6%), transparent calc(var(--r, 0%) + 20%));
+    animation: bh-grow 2.3s ease-in forwards;
+}
+@property --r { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@keyframes bh-grow { from { --r: 0%; } to { --r: 90%; } }
+
+/* 타임어택 */
+#bh { background: radial-gradient(circle at 50% 45%, #1a0428 0%, #000 65%); backdrop-filter: none; z-index: 120; }
+#bh::before {
+    content: ''; position: absolute; width: 520px; height: 520px; left: 50%; top: 45%; margin: -260px 0 0 -260px; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,42,106,.35), transparent, rgba(0,224,255,.3), transparent);
+    animation: spin 3s linear infinite; pointer-events: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.bh-card { position: relative; width: 100%; max-width: 420px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.bh-count { font-family: ui-monospace, Menlo, monospace; font-size: 4.2rem; font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(255,42,106,.8); font-variant-numeric: tabular-nums; }
+.bh-count.danger { color: #ff2a4a; animation: text-jit .3s infinite; }
+.bh-q { font-family: var(--serif); font-size: 1.05rem; line-height: 1.7; color: #f3e8ff; white-space: pre-line; font-weight: 700; }
+.bh-card .input-group { width: 100%; }
+.bh-title { font-family: var(--serif); font-size: 1.5rem; color: #ffcf5a; font-weight: 700; }
+.bh-title.fail { color: #ff4a6a; }
+.bh-card p { color: #e8dcff; line-height: 1.7; font-family: var(--serif); }
+.bh-mark {
+    font-family: var(--serif); font-size: 5rem; font-weight: 700; line-height: 1; padding: 10px 34px; border-radius: 18px;
+    color: #fff; background: linear-gradient(135deg, #e53935, #fb8c00, #fdd835, #43a047, #1e88e5, #283593, #8e24aa);
+    box-shadow: 0 0 40px rgba(255,255,255,.25);
+}
+.bh-card[hidden] { display: none; }
+#cracks path { vector-effect: non-scaling-stroke; stroke-width: 3px; }

@@ -1,0 +1,2 @@
+/* 자동 생성 파일 (tools/build_hell.py) — 추리 보고서 정답 해시 */
+window.NORMAL_ANSWER = {"key": "n-report", "culprit": "119317cfa42b8e84e37e18833420e38a5e72b201da9950db90457b00db75bd96", "evidence": ["df53b29e1bf35b69b9291af8f50ab1644e3776eeacbb8fe29e56e72ba613faca", "7e3f59befa421185207f2d53aaab07c5fe40d45c416c322a34cedf7963baa24f"], "full": ["a54a9122fc8f64dc13865430dba4037c43bef3f9b6e7dbaa19ab5e2fdbc0ef2c", "1c27ecd904aed067fb11203b1365b4847cd9fda257427e64f69652807ed0c9bf"]};

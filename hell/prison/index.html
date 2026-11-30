@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HELL · 감옥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../common/css/base.css">
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<div id="fader"></div>
+
+<div id="game-container">
+    <div id="top-bar">
+        <div class="title-text" id="room-title"></div>
+        <div class="hud">
+            <div class="progress-box">
+                <div class="progress-bar-bg"><div id="progress-fill" class="progress-bar-fill"></div></div>
+                <span id="progress-text">0/0</span>
+            </div>
+            <div id="timer" class="timer-box">00:00</div>
+        </div>
+    </div>
+
+    <div id="canvas-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        <div id="interaction-prompt"><span id="prompt-text">조사하기</span><kbd>E</kbd></div>
+        <div id="speech"></div>
+
+        <div id="mobile-controls">
+            <div class="dpad">
+                <div></div><div class="dbtn" id="btn-up">▲</div><div></div>
+                <div class="dbtn" id="btn-left">◀</div><div></div><div class="dbtn" id="btn-right">▶</div>
+                <div></div><div class="dbtn" id="btn-down">▼</div><div></div>
+            </div>
+            <div class="action-btn" id="btn-action">조사</div>
+        </div>
+    </div>
+
+    <!-- 퍼즐 창 -->
+    <div id="puzzle-modal" class="modal-overlay">
+        <div class="modal-card" id="puzzle-card">
+            <div class="modal-header">
+                <div class="modal-title"><span class="icon" id="modal-icon">🔍</span><span id="modal-title-text">장치</span></div>
+                <button class="close-btn" id="modal-close" aria-label="닫기">&times;</button>
+            </div>
+            <div class="companion">
+                <div class="portrait"><canvas id="portrait-canvas" width="128" height="128"></canvas></div>
+                <div class="companion-line" id="companion-line">흠…</div>
+            </div>
+            <div id="modal-desc" class="puzzle-desc"></div>
+            <div id="modal-input-area" class="input-group">
+                <input type="text" id="puzzle-input" class="puzzle-input" placeholder="정답 입력…" autocomplete="off">
+                <button id="puzzle-submit" class="submit-btn">확인</button>
+            </div>
+            <div id="modal-feedback" class="feedback-msg"></div>
+        </div>
+    </div>
+
+    <!-- 탈출 성공 -->
+    <div id="victory-modal" class="modal-overlay">
+        <div class="modal-card story-card">
+            <canvas id="victory-canvas" class="hero" width="300" height="340"></canvas>
+            <h2>탈출 성공!</h2>
+            <p>“해냈다! HELL의 봉인을 전부 풀었어!”</p>
+            <div class="time-chip">소요 시간 <b id="final-time">00:00</b></div>
+            <button id="restart-btn" class="submit-btn big-btn">처음부터 다시</button>
+        </div>
+    </div>
+</div>
+
+<script src="../../common/js/character.js"></script>
+<script src="../../common/js/props.js"></script>
+<script src="../../common/js/crypto.js"></script>
+<script src="../hell-common.js"></script>
+<script src="puzzles.js"></script>
+<script src="room.js"></script>
+<script src="../../common/js/engine.js"></script>
+</body>
+</html>
